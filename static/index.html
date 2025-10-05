@@ -1,0 +1,2251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>鼻部缺损修复平台</title>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+  >
+  <meta name="theme-color" content="#0b1220">
+  <style>
+    :root {
+      --bg: #070c16;
+      --panel: rgba(255,255,255,0.06);
+      --muted: rgba(255,255,255,0.6);
+      --text: #eaf2ff;
+      --primary: #7aa2ff;
+      --primary-2: #3dd4d4;
+      --border: rgba(255,255,255,0.18);
+      --glow:
+        0 0 30px rgba(122,162,255,0.25),
+        0 0 60px rgba(61,212,212,0.25);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+
+      background:
+        radial-gradient(
+          1200px 800px at 10% 10%,
+          rgba(58,115,255,0.10),
+          transparent 50%
+        ),
+        radial-gradient(
+          1000px 800px at 90% 20%,
+          rgba(61,212,212,0.10),
+          transparent 55%
+        ),
+        linear-gradient(
+          180deg,
+          #060b14,
+          #0b1220 50%,
+          #0a0f1b
+        );
+
+      color: var(--text);
+      font-family:
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        Arial;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      height: 100%;
+    }
+
+    .sidebar {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(14,22,40,0.7),
+          rgba(9,14,24,0.65)
+        );
+
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      backdrop-filter: blur(8px) saturate(1.2);
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 12px;
+
+      border: 1px solid var(--border);
+      border-radius: 16px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(122,162,255,0.08),
+          rgba(61,212,212,0.08)
+        );
+
+      box-shadow: var(--glow);
+      margin-bottom: 20px;
+    }
+
+    .brand .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+
+      background:
+        radial-gradient(
+          16px 16px at 60% 40%,
+          rgba(255,255,255,0.25),
+          transparent 45%
+        ),
+        conic-gradient(
+          from 0deg at 50% 50%,
+          rgba(122,162,255,0.45),
+          rgba(61,212,212,0.45),
+          rgba(122,162,255,0.45)
+        );
+
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .brand .title {
+      font-weight: 700;
+    }
+
+    .brand .sub {
+      font-size: 12px;
+      color: #a9b6d3;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+
+      border-radius: 12px;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .nav button:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--border);
+    }
+
+    .nav button.active {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(122,162,255,0.16),
+          rgba(61,212,212,0.14)
+        );
+
+      border-color: rgba(122,162,255,0.35);
+      box-shadow: 0 0 20px rgba(61,212,212,0.2);
+    }
+
+    .nav .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .main {
+      padding: 24px 28px;
+      overflow: auto;
+    }
+
+    .panel {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(255,255,255,0.06),
+          rgba(255,255,255,0.04)
+        );
+
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--glow);
+    }
+
+    .hstack {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vstack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0 0 8px;
+      color: #a9b6d3;
+    }
+
+    .input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+
+      color: var(--text);
+      outline: none;
+    }
+
+    .input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(122,162,255,0.5);
+      box-shadow: 0 0 0 3px rgba(122,162,255,0.2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(122,162,255,0.8),
+          rgba(61,212,212,0.8)
+        );
+
+      border: 1px solid rgba(122,162,255,0.5);
+      color: #0b1220;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn.danger {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255,107,107,0.85),
+          rgba(255,184,107,0.85)
+        );
+
+      color: #1a0d0d;
+      border-color: rgba(255,107,107,0.6);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: #a9b6d3;
+      font-size: 12px;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th,
+    .table td {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .table th {
+      color: #a9b6d3;
+    }
+
+    .progress {
+      height: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress .bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+
+      width: 0%;
+      background:
+        linear-gradient(
+          90deg,
+          #7aa2ff,
+          #3dd4d4
+        );
+
+      transition: width .25s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 覆盖层：登录、注册、留言 */
+    .auth-overlay,
+    .register-overlay,
+    .comments-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+
+      backdrop-filter: blur(8px) saturate(1.5);
+      background:
+        linear-gradient(
+          180deg,
+          rgba(10,18,34,0.7),
+          rgba(7,12,22,0.75)
+        );
+
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .auth-overlay.open,
+    .register-overlay.open,
+    .comments-overlay.open {
+      display: flex;
+    }
+
+    .auth-card,
+    .register-card,
+    .comments-card {
+      width: 640px;
+      max-width: 95vw;
+
+      background:
+        linear-gradient(
+          180deg,
+          rgba(255,255,255,0.06),
+          rgba(255,255,255,0.04)
+        );
+
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--glow);
+    }
+
+    .comments-card {
+      width: 900px;
+      max-height: 85vh;
+      overflow: auto;
+    }
+
+    @media (max-width:1080px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+    }
+
+    .comment {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      margin-bottom: 8px;
+    }
+
+    .comment .meta {
+      font-size: 12px;
+      color: #a9b6d3;
+      margin-bottom: 4px;
+    }
+
+    .reply {
+      padding: 6px 8px;
+      border-left: 2px solid rgba(122,162,255,0.5);
+      margin-top: 6px;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <div class="title">鼻部缺损修复平台</div>
+          <div class="sub">数据修复 · 模型推断 · 文件协作</div>
+        </div>
+      </div>
+
+      <div class="nav">
+
+        <button
+          class="nav-btn active"
+          data-tab="upload"
+        >
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              d="M5 20h14v-8h2v10H3V12h2v8ZM13 4.17V16h-2V4.17L7.41 7.76L6 6.34L12 0.34l6 6l-1.41 1.41L13 4.17Z"
+            />
+          </svg>
+          上传中心
+        </button>
+
+        <button
+          class="nav-btn"
+          data-tab="public"
+        >
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              d="m12 12l8-5v10l-8 5l-8-5V7zm0-8l8 5l-8 5L4 9zm0 9l5-3.1v6.2L12 20l-5-2.9V9.9z"
+            />
+          </svg>
+          公共库
+        </button>
+
+        <button
+          class="nav-btn"
+          data-tab="single"
+        >
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              d="M19 3H5a2 2 0 0 0-2 2v3h2V5h14v14H5v-3H3v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2M10 17l5-5l-5-5v10Z"
+            />
+          </svg>
+          单行输入
+        </button>
+
+        <button
+          class="nav-btn"
+          data-tab="run"
+        >
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              d="m12 15.5l-6-6l1.41-1.41L12 12.67l4.59-4.58L18 9.5l-6 6Z"
+            />
+          </svg>
+          运行修复
+        </button>
+
+        <button
+          class="nav-btn"
+          data-tab="results"
+        >
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              d="M14 2H6c-1.1 0-2 .9-2 2v16l4-4h6c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m4 4h4v14l-4-4"
+            />
+          </svg>
+          结果
+        </button>
+
+        <button
+          class="nav-btn"
+          data-tab="account"
+        >
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              d="M12 2a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5M2 22c0-3.87 3.13-7 7-7h6c3.87 0 7 3.13 7 7"
+            />
+          </svg>
+          账号
+        </button>
+
+      </div>
+
+      <div
+        id="sidebar-hint-panel"
+        style="position:absolute; bottom:16px; left:16px; right:16px;"
+      >
+        <div class="panel">
+          <div
+            class="hstack"
+            style="justify-content:space-between;"
+          >
+            <div>
+              <div style="font-weight:700;">提示</div>
+              <div
+                id="sidebar-hint-text"
+                style="font-size:12px;color:#a9b6d3;"
+              >
+                请先登录，再上传训练集/修复集并运行修复。
+              </div>
+            </div>
+
+            <button
+              id="btn-open-login"
+              class="btn secondary"
+              style="padding:8px 10px;"
+            >
+              登录
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <div class="topbar">
+        <h1 id="page-title">上传中心</h1>
+        <div id="me-info" class="tag">未登录</div>
+      </div>
+
+      <section class="panel" id="tab-upload">
+        <h2>上传中心</h2>
+
+        <p>
+          支持上传训练集与修复集（CSV，无表头）。
+          训练集至少 28 列，修复集至少 26 列。
+        </p>
+
+        <div class="grid2">
+          <div class="panel">
+            <h3>上传训练集</h3>
+            <div class="vstack">
+
+              <div>
+                <label>可见性</label>
+                <select id="train-visibility">
+                  <option value="private">私有（仅自己可见）</option>
+                  <option value="public">公共（所有登录用户可见）</option>
+                </select>
+              </div>
+
+              <div>
+                <label>备注</label>
+                <input
+                  id="train-note"
+                  class="input"
+                  placeholder="例如：2024年整理训练集"
+                >
+              </div>
+
+              <div>
+                <input
+                  type="file"
+                  id="train-file"
+                  accept=".csv"
+                >
+              </div>
+
+              <div class="hstack">
+                <button
+                  class="btn"
+                  id="btn-upload-train"
+                >
+                  上传训练集
+                </button>
+
+                <div
+                  id="train-upload-msg"
+                  class="tag"
+                ></div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>上传修复集</h3>
+            <div class="vstack">
+
+              <div>
+                <label>可见性</label>
+                <select id="repair-visibility">
+                  <option value="private">私有（仅自己可见）</option>
+                  <option value="public">公共（所有登录用户可见）</option>
+                </select>
+              </div>
+
+              <div>
+                <label>备注</label>
+                <input
+                  id="repair-note"
+                  class="input"
+                  placeholder="例如：上颌骨术前修复集"
+                >
+              </div>
+
+              <div>
+                <input
+                  type="file"
+                  id="repair-file"
+                  accept=".csv"
+                >
+              </div>
+
+              <div class="hstack">
+                <button
+                  class="btn"
+                  id="btn-upload-repair"
+                >
+                  上传修复集
+                </button>
+
+                <div
+                  id="repair-upload-msg"
+                  class="tag"
+                ></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <hr class="sep">
+
+        <div class="grid2">
+          <div class="panel">
+            <h3>我的训练集</h3>
+
+            <table class="table" id="table-my-train">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>文件名</th>
+                  <th>大小</th>
+                  <th>备注</th>
+                  <th>时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+
+          </div>
+
+          <div class="panel">
+            <h3>我的修复集</h3>
+
+            <table class="table" id="table-my-repair">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>文件名</th>
+                  <th>大小</th>
+                  <th>备注</th>
+                  <th>时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="tab-public">
+        <h2>公共库</h2>
+
+        <p>
+          所有用户上传为“公共”的文件在此展示，
+          所有登录用户都可下载和留言。
+        </p>
+
+        <div class="panel">
+          <h3>公共训练集</h3>
+
+          <table class="table" id="table-public-train">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>文件名</th>
+                <th>所有者</th>
+                <th>大小</th>
+                <th>备注</th>
+                <th>时间</th>
+                <th>下载</th>
+                <th>留言</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+
+        </div>
+
+        <div class="panel">
+          <h3>公共修复集</h3>
+
+          <table class="table" id="table-public-repair">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>文件名</th>
+                <th>所有者</th>
+                <th>大小</th>
+                <th>备注</th>
+                <th>时间</th>
+                <th>下载</th>
+                <th>留言</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+
+        </div>
+      </section>
+
+      <section class="panel hidden" id="tab-single">
+        <h2>单行输入生成修复集</h2>
+
+        <p>
+          一次性输入 26 项参数。
+          未填写的列在 CSV 中留空。
+        </p>
+
+        <div class="vstack" id="single-form"></div>
+
+        <div
+          class="hstack"
+          style="margin-top:12px;"
+        >
+          <button
+            id="btn-generate-single"
+            class="btn"
+          >
+            生成单行修复集 CSV
+          </button>
+
+          <div
+            id="single-generate-msg"
+            class="tag"
+          ></div>
+        </div>
+
+      </section>
+
+      <section class="panel hidden" id="tab-run">
+        <h2>运行修复</h2>
+
+        <p>
+          选择训练集与修复集，点击“开始运行”。
+        </p>
+
+        <div class="grid3">
+
+          <div class="panel">
+            <h3>选择训练集</h3>
+            <div class="vstack">
+              <select id="select-train-my" class="input"></select>
+              <select id="select-train-public" class="input"></select>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>选择修复集</h3>
+            <div class="vstack">
+              <select id="select-repair-my" class="input"></select>
+              <select id="select-repair-public" class="input"></select>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>操作</h3>
+            <div class="vstack">
+              <button
+                id="btn-start-job"
+                class="btn"
+              >
+                开始运行
+              </button>
+
+              <div
+                id="job-msg"
+                class="tag"
+              ></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="panel">
+          <h3>作业状态</h3>
+
+          <div class="vstack">
+
+            <div class="grid2">
+              <div>
+                <label>作业ID</label>
+                <input id="job-id" class="input" readonly>
+              </div>
+
+              <div>
+                <label>状态</label>
+                <input id="job-status" class="input" readonly>
+              </div>
+            </div>
+
+            <div>
+              <label>进度</label>
+              <div class="progress">
+                <div class="bar" id="job-progress"></div>
+              </div>
+            </div>
+
+            <div>
+              <label>消息</label>
+              <input id="job-message" class="input" readonly>
+            </div>
+
+            <div class="hstack">
+              <button
+                id="btn-refresh-job"
+                class="btn secondary"
+              >
+                刷新状态
+              </button>
+
+              <a
+                id="job-result-link"
+                class="btn hidden"
+                href="#"
+                target="_blank"
+              >
+                下载修复结果
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <section class="panel hidden" id="tab-results">
+        <h2>结果文件</h2>
+
+        <table class="table" id="table-results">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>文件名</th>
+              <th>大小</th>
+              <th>备注</th>
+              <th>时间</th>
+              <th>下载</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+      </section>
+
+      <section class="panel hidden" id="tab-account">
+        <h2>账号</h2>
+
+        <div class="grid2">
+
+          <div class="panel">
+            <h3>当前账号</h3>
+            <div class="vstack">
+              <div id="account-info">未登录</div>
+
+              <div class="hstack">
+                <button class="btn" id="btn-open-login-2">
+                  登录
+                </button>
+
+                <button class="btn secondary" id="btn-open-register-2">
+                  注册
+                </button>
+
+                <button class="btn danger hidden" id="btn-logout">
+                  退出登录
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>消息通知</h3>
+
+            <div
+              class="hstack"
+              style="justify-content: space-between;"
+            >
+              <div class="tag" id="notif-summary">
+                未读：0
+              </div>
+
+              <div class="hstack">
+                <button class="btn secondary" id="btn-refresh-notif">
+                  刷新
+                </button>
+
+                <button class="btn secondary" id="btn-mark-all-read">
+                  全部标记已读
+                </button>
+              </div>
+            </div>
+
+            <div class="vstack" id="notif-list"></div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- 登录弹层 -->
+  <div class="auth-overlay" id="login-overlay">
+    <div class="auth-card">
+      <h2>登录</h2>
+      <div class="vstack">
+
+        <div>
+          <label>用户名</label>
+          <input
+            id="login-username"
+            class="input"
+            placeholder="用户名"
+          >
+        </div>
+
+        <div>
+          <label>密码</label>
+          <input
+            id="login-password"
+            type="password"
+            class="input"
+            placeholder="密码"
+          >
+        </div>
+
+        <div class="hstack">
+          <button id="btn-login" class="btn">
+            登录
+          </button>
+
+          <button id="to-register" class="btn secondary">
+            去注册
+          </button>
+
+          <button id="btn-login-cancel" class="btn secondary">
+            取消
+          </button>
+        </div>
+
+        <div id="login-msg" class="tag"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 注册弹层 -->
+  <div class="register-overlay" id="register-overlay">
+    <div class="register-card">
+      <h2>注册</h2>
+      <div class="vstack">
+
+        <div>
+          <label>用户名</label>
+          <input
+            id="reg-username"
+            class="input"
+            placeholder="用户名"
+          >
+        </div>
+
+        <div>
+          <label>密码</label>
+          <input
+            id="reg-password"
+            type="password"
+            class="input"
+            placeholder="密码"
+          >
+        </div>
+
+        <div class="hstack">
+          <button id="btn-register" class="btn">
+            注册并登录
+          </button>
+
+          <button id="to-login" class="btn secondary">
+            去登录
+          </button>
+
+          <button id="btn-register-cancel" class="btn secondary">
+            取消
+          </button>
+        </div>
+
+        <div id="register-msg" class="tag"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 留言弹层 -->
+  <div class="comments-overlay" id="comments-overlay">
+    <div class="comments-card">
+
+      <div
+        class="hstack"
+        style="justify-content: space-between;"
+      >
+        <h2 id="cmt-file-title">留言</h2>
+
+        <button
+          id="btn-close-comments"
+          class="btn secondary"
+        >
+          关闭
+        </button>
+      </div>
+
+      <div class="vstack">
+        <div id="cmt-file-info" class="tag"></div>
+
+        <div class="hstack">
+          <input
+            id="cmt-new-content"
+            class="input"
+            placeholder="说点什么..."
+          >
+          <button id="btn-send-cmt" class="btn">
+            发送留言
+          </button>
+        </div>
+
+        <div
+          id="cmt-list"
+          class="vstack"
+          style="margin-top:8px;"
+        ></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    async function apiFetch(url, options = {}) {
+      const opts = Object.assign(
+        { credentials: 'same-origin' },
+        options
+      );
+      return fetch(url, opts);
+    }
+
+    const state = {
+      me: null,
+
+      myTrain: [],
+      myRepair: [],
+
+      publicTrain: [],
+      publicRepair: [],
+
+      results: [],
+      job: null,
+
+      notifications: [],
+      currentCommentFile: null,
+      highlightCommentId: null,
+
+      paramNames: [
+        "Alar Base Width",
+        "Columella Length",
+        "Columella Width",
+        "Interalar Distance",
+        "Nasal Bridge Length",
+        "Nasal Tip Projection",
+        "Alar Base Width - Surface",
+        "Columella Length - Surface",
+        "Interalar Distance - Surface",
+        "Nasal Bridge Length - Surface",
+        "Nasal Tip Projection - Surface",
+        "Interalar Angle",
+        "Nasal Tip Angle",
+        "Nasofrontal Angle",
+        "Nasolabial Angle I",
+        "Nasal Tip Projection: Goode (Right)",
+        "Nasal Tip Projection: Goode (Left)",
+        "Nasal Tip Projection: Simons",
+        "Nasal Width-Length Ratio",
+        "Ratio: Symmetry - Alar Base (Right) to Pronasale to Alar Base (Left)",
+        "Ratio: Symmetry - Alar Base (Right) to Subnasale to Alar Base (Left)",
+        "Ratio: Symmetry - Alar Base (Right) to Nasion to Alar Base (Left)",
+        "Ratio: Nasion to Labiale Superios to Alar Base (Left)",
+        "Ratio: Nasion to Labiale Superios to Alar Base (Right)",
+        "Ratio: Nasion to Subnasale to Alar Base (Right)",
+        "Ratio: Nasion to Subnasale to Alar Base (Left)"
+      ]
+    };
+
+    function $(s) {
+      return document.querySelector(s);
+    }
+
+    function $all(s) {
+      return Array.from(document.querySelectorAll(s));
+    }
+
+    function setText(el, t) {
+      if (el) {
+        el.textContent = t || '';
+      }
+    }
+
+    function show(el) {
+      if (el) {
+        el.classList.remove('hidden');
+      }
+    }
+
+    function hide(el) {
+      if (el) {
+        el.classList.add('hidden');
+      }
+    }
+
+    function openOverlay(idOrEl) {
+      const el =
+        typeof idOrEl === 'string'
+          ? document.querySelector(idOrEl)
+          : idOrEl;
+
+      if (el) {
+        el.classList.add('open');
+      }
+    }
+
+    function closeOverlay(idOrEl) {
+      const el =
+        typeof idOrEl === 'string'
+          ? document.querySelector(idOrEl)
+          : idOrEl;
+
+      if (el) {
+        el.classList.remove('open');
+      }
+    }
+
+    function toast(el, msg) {
+      if (!el) return;
+
+      el.textContent = msg;
+
+      setTimeout(() => {
+        el.textContent = '';
+      }, 4000);
+    }
+
+    function formatBytes(b) {
+      if (!b) return '0 B';
+
+      const u = ['B', 'KB', 'MB', 'GB'];
+      let i = 0;
+      let n = b;
+
+      while (n >= 1024 && i < u.length - 1) {
+        n /= 1024;
+        i++;
+      }
+
+      return n.toFixed(1) + ' ' + u[i];
+    }
+
+    /* 登录强制锁与提示显隐 */
+    function enforceAuthLock() {
+      if (state.me) {
+        closeOverlay('#login-overlay');
+        closeOverlay('#register-overlay');
+        closeOverlay('#comments-overlay');
+
+        const hint = document.getElementById('sidebar-hint-panel');
+        if (hint) hint.style.display = 'none';
+
+        const lo = document.getElementById('btn-logout');
+        if (lo) lo.classList.remove('hidden');
+
+        const bl = document.getElementById('btn-open-login-2');
+        if (bl) bl.classList.add('hidden');
+
+        const br = document.getElementById('btn-open-register-2');
+        if (br) br.classList.add('hidden');
+
+      } else {
+        openOverlay('#login-overlay');
+
+        const hint = document.getElementById('sidebar-hint-panel');
+        if (hint) hint.style.display = '';
+
+        const lo = document.getElementById('btn-logout');
+        if (lo) lo.classList.add('hidden');
+
+        const bl = document.getElementById('btn-open-login-2');
+        if (bl) bl.classList.remove('hidden');
+
+        const br = document.getElementById('btn-open-register-2');
+        if (br) br.classList.remove('hidden');
+      }
+    }
+
+    function switchTab(tab) {
+      if (!state.me) {
+        enforceAuthLock();
+        return;
+      }
+
+      $all('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+
+      $all('section.panel').forEach(s => {
+        s.classList.add('hidden');
+      });
+
+      const sec = document.querySelector(`#tab-${tab}`);
+
+      if (sec) {
+        sec.classList.remove('hidden');
+
+        const h2 = sec.querySelector('h2');
+        const title = h2 ? h2.textContent : '面板';
+        setText($('#page-title'), title);
+      }
+    }
+
+    $all('.nav-btn').forEach(b => {
+      b.addEventListener('click', () => switchTab(b.dataset.tab));
+    });
+
+    function renderMe() {
+      if (state.me) {
+        setText($('#me-info'), `已登录：${state.me.username}`);
+        setText(
+          $('#account-info'),
+          `用户名：${state.me.username}，注册时间：${new Date(state.me.created_at).toLocaleString()}`
+        );
+
+        const btn = document.getElementById('btn-open-login');
+
+        if (btn) {
+          btn.textContent = '退出';
+          btn.onclick = async () => {
+            await doLogout();
+          };
+        }
+
+      } else {
+        setText($('#me-info'), '未登录');
+        setText($('#account-info'), '未登录');
+
+        const btn = document.getElementById('btn-open-login');
+
+        if (btn) {
+          btn.textContent = '登录';
+          btn.onclick = () => {
+            openOverlay('#login-overlay');
+          };
+        }
+      }
+
+      enforceAuthLock();
+    }
+
+    async function apiMe() {
+      const r = await apiFetch('/api/me');
+      const j = await r.json();
+
+      if (j.ok) {
+        state.me = j.user;
+        renderMe();
+      }
+    }
+
+    async function doLogin(u, p) {
+      const r = await apiFetch(
+        '/api/login',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: u, password: p })
+        }
+      );
+
+      const j = await r.json();
+
+      if (j.ok) {
+        state.me = j.user;
+        renderMe();
+        await loadAll();
+      }
+
+      return j;
+    }
+
+    async function doRegister(u, p) {
+      const r = await apiFetch(
+        '/api/register',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: u, password: p })
+        }
+      );
+
+      const j = await r.json();
+
+      if (j.ok) {
+        state.me = j.user;
+        renderMe();
+        await loadAll();
+      }
+
+      return j;
+    }
+
+    async function doLogout() {
+      await apiFetch('/api/logout', { method: 'POST' });
+      state.me = null;
+      renderMe();
+      openOverlay('#login-overlay');
+    }
+
+    document
+      .getElementById('btn-open-login')
+      .addEventListener('click', () => {
+        if (!state.me) {
+          openOverlay('#login-overlay');
+        } else {
+          doLogout();
+        }
+      });
+
+    document
+      .getElementById('btn-open-login-2')
+      .addEventListener('click', () => {
+        openOverlay('#login-overlay');
+      });
+
+    document
+      .getElementById('btn-open-register-2')
+      .addEventListener('click', () => {
+        openOverlay('#register-overlay');
+      });
+
+    document
+      .getElementById('btn-login')
+      .addEventListener('click', async () => {
+        const u = $('#login-username').value.trim();
+        const p = $('#login-password').value;
+
+        if (!u || !p) {
+          toast($('#login-msg'), '请输入用户名和密码');
+          return;
+        }
+
+        const j = await doLogin(u, p);
+
+        toast(
+          $('#login-msg'),
+          j.ok ? '登录成功' : (j.error || '登录失败')
+        );
+
+        if (j.ok) {
+          closeOverlay('#login-overlay');
+        }
+      });
+
+    document
+      .getElementById('btn-login-cancel')
+      .addEventListener('click', () => {
+        closeOverlay('#login-overlay');
+      });
+
+    document
+      .getElementById('to-register')
+      .addEventListener('click', () => {
+        closeOverlay('#login-overlay');
+        openOverlay('#register-overlay');
+      });
+
+    document
+      .getElementById('btn-register')
+      .addEventListener('click', async () => {
+        const u = $('#reg-username').value.trim();
+        const p = $('#reg-password').value;
+
+        if (!u || !p) {
+          toast($('#register-msg'), '请输入用户名和密码');
+          return;
+        }
+
+        const j = await doRegister(u, p);
+
+        toast(
+          $('#register-msg'),
+          j.ok ? '注册成功（已自动登录）' : (j.error || '注册失败')
+        );
+
+        if (j.ok) {
+          closeOverlay('#register-overlay');
+        }
+      });
+
+    document
+      .getElementById('btn-register-cancel')
+      .addEventListener('click', () => {
+        closeOverlay('#register-overlay');
+      });
+
+    document
+      .getElementById('to-login')
+      .addEventListener('click', () => {
+        closeOverlay('#register-overlay');
+        openOverlay('#login-overlay');
+      });
+
+    document
+      .getElementById('btn-logout')
+      .addEventListener('click', async () => {
+        await doLogout();
+        openOverlay('#login-overlay');
+      });
+
+    async function uploadOne(kind, visibility, file, note) {
+      const fd = new FormData();
+
+      fd.append('kind', kind);
+      fd.append('visibility', visibility);
+      fd.append('note', note || '');
+      fd.append('file', file);
+
+      const r = await apiFetch(
+        '/api/upload',
+        { method: 'POST', body: fd }
+      );
+
+      return await r.json();
+    }
+
+    document
+      .getElementById('btn-upload-train')
+      .addEventListener('click', async () => {
+        if (!state.me) {
+          enforceAuthLock();
+          return;
+        }
+
+        const vis = $('#train-visibility').value;
+        const note = $('#train-note').value;
+        const file = $('#train-file').files[0];
+
+        if (!file) {
+          toast($('#train-upload-msg'), '请先选择CSV文件');
+          return;
+        }
+
+        const j = await uploadOne('train', vis, file, note);
+
+        toast(
+          $('#train-upload-msg'),
+          j.ok ? '上传成功' : (j.error || '上传失败')
+        );
+
+        if (j.ok) {
+          await loadMyFiles();
+          await loadPublicFiles();
+        }
+      });
+
+    document
+      .getElementById('btn-upload-repair')
+      .addEventListener('click', async () => {
+        if (!state.me) {
+          enforceAuthLock();
+          return;
+        }
+
+        const vis = $('#repair-visibility').value;
+        const note = $('#repair-note').value;
+        const file = $('#repair-file').files[0];
+
+        if (!file) {
+          toast($('#repair-upload-msg'), '请先选择CSV文件');
+          return;
+        }
+
+        const j = await uploadOne('repair', vis, file, note);
+
+        toast(
+          $('#repair-upload-msg'),
+          j.ok ? '上传成功' : (j.error || '上传失败')
+        );
+
+        if (j.ok) {
+          await loadMyFiles();
+          await loadPublicFiles();
+        }
+      });
+
+    async function loadMyFiles() {
+      if (!state.me) return;
+
+      let r = await apiFetch('/api/files?scope=me&kind=train');
+      let j = await r.json();
+      state.myTrain = j.ok ? j.files : [];
+
+      r = await apiFetch('/api/files?scope=me&kind=repair');
+      j = await r.json();
+      state.myRepair = j.ok ? j.files : [];
+
+      renderMyFiles();
+      renderRunSelectors();
+    }
+
+    function renderMyFiles() {
+      const t1 = $('#table-my-train tbody');
+      const t2 = $('#table-my-repair tbody');
+
+      t1.innerHTML = '';
+      t2.innerHTML = '';
+
+      for (const f of state.myTrain) {
+        const tr = document.createElement('tr');
+
+        tr.innerHTML = `
+          <td>${f.id}</td>
+          <td>${f.original_filename}</td>
+          <td>${formatBytes(f.size)}</td>
+          <td>${f.note || ''}</td>
+          <td>${new Date(f.created_at).toLocaleString()}</td>
+          <td class="hstack">
+            <a
+              class="btn secondary"
+              href="/api/file/${f.id}/download"
+            >下载</a>
+            ${
+              f.can_delete
+                ? `<button class="btn danger" data-del="${f.id}">删除</button>`
+                : ''
+            }
+          </td>
+        `;
+
+        t1.appendChild(tr);
+      }
+
+      for (const f of state.myRepair) {
+        const tr = document.createElement('tr');
+
+        tr.innerHTML = `
+          <td>${f.id}</td>
+          <td>${f.original_filename}</td>
+          <td>${formatBytes(f.size)}</td>
+          <td>${f.note || ''}</td>
+          <td>${new Date(f.created_at).toLocaleString()}</td>
+          <td class="hstack">
+            <a
+              class="btn secondary"
+              href="/api/file/${f.id}/download"
+            >下载</a>
+            ${
+              f.can_delete
+                ? `<button class="btn danger" data-del="${f.id}">删除</button>`
+                : ''
+            }
+          </td>
+        `;
+
+        t2.appendChild(tr);
+      }
+
+      $all('button[data-del]').forEach(b => {
+        b.addEventListener('click', async () => {
+          const id = b.getAttribute('data-del');
+
+          if (!confirm('确认删除该文件？')) return;
+
+          const r = await apiFetch(`/api/file/${id}`, { method: 'DELETE' });
+          const j = await r.json();
+
+          if (j.ok) {
+            loadMyFiles();
+          } else {
+            alert(j.error || '删除失败');
+          }
+        });
+      });
+    }
+
+    async function loadPublicFiles() {
+      let r = await apiFetch('/api/files?scope=public&kind=train');
+      let j = await r.json();
+      state.publicTrain = j.ok ? j.files : [];
+
+      r = await apiFetch('/api/files?scope=public&kind=repair');
+      j = await r.json();
+      state.publicRepair = j.ok ? j.files : [];
+
+      renderPublicTables();
+      renderRunSelectors();
+    }
+
+    function renderPublicTables() {
+      const t1 = $('#table-public-train tbody');
+      const t2 = $('#table-public-repair tbody');
+
+      t1.innerHTML = '';
+      t2.innerHTML = '';
+
+      for (const f of state.publicTrain) {
+        const tr = document.createElement('tr');
+
+        tr.innerHTML = `
+          <td>${f.id}</td>
+          <td>${f.original_filename}</td>
+          <td>${f.owner || ''}</td>
+          <td>${formatBytes(f.size)}</td>
+          <td>${f.note || ''}</td>
+          <td>${new Date(f.created_at).toLocaleString()}</td>
+          <td>
+            <a
+              class="btn secondary"
+              href="/api/file/${f.id}/download"
+            >下载</a>
+          </td>
+          <td>
+            <button
+              class="btn secondary"
+              data-cmt="${f.id}"
+            >留言</button>
+          </td>
+        `;
+
+        t1.appendChild(tr);
+      }
+
+      for (const f of state.publicRepair) {
+        const tr = document.createElement('tr');
+
+        tr.innerHTML = `
+          <td>${f.id}</td>
+          <td>${f.original_filename}</td>
+          <td>${f.owner || ''}</td>
+          <td>${formatBytes(f.size)}</td>
+          <td>${f.note || ''}</td>
+          <td>${new Date(f.created_at).toLocaleString()}</td>
+          <td>
+            <a
+              class="btn secondary"
+              href="/api/file/${f.id}/download"
+            >下载</a>
+          </td>
+          <td>
+            <button
+              class="btn secondary"
+              data-cmt="${f.id}"
+            >留言</button>
+          </td>
+        `;
+
+        t2.appendChild(tr);
+      }
+
+      $all('button[data-cmt]').forEach(b => {
+        b.addEventListener('click', async () => {
+          const fileId = parseInt(b.getAttribute('data-cmt'), 10);
+          openCommentsOverlay(fileId);
+        });
+      });
+    }
+
+    async function openCommentsOverlay(fileId, highlightCommentId = null) {
+      if (!state.me) {
+        enforceAuthLock();
+        return;
+      }
+
+      state.currentCommentFile = null;
+      state.highlightCommentId = highlightCommentId;
+
+      const r = await apiFetch(`/api/file/${fileId}/comments`);
+      const j = await r.json();
+
+      if (!j.ok) {
+        alert(j.error || '无法加载留言');
+        return;
+      }
+
+      state.currentCommentFile = j.file;
+
+      setText(
+        $('#cmt-file-title'),
+        `留言 · [${j.file.id}] ${j.file.original_filename}`
+      );
+
+      setText(
+        $('#cmt-file-info'),
+        `类型：${j.file.kind} · 所有者：${j.file.owner || '-'} · 可见性：${j.file.visibility}`
+      );
+
+      renderComments(j.comments);
+      openOverlay('#comments-overlay');
+    }
+
+    function renderComments(list) {
+      const box = $('#cmt-list');
+      box.innerHTML = '';
+
+      if (!list || !list.length) {
+        box.textContent = '暂无留言';
+        return;
+      }
+
+      list.forEach(c => {
+        const wrap = document.createElement('div');
+        wrap.className = 'comment';
+        wrap.id = `comment-${c.id}`;
+
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent =
+          `#${c.id} · ${c.user} · ${new Date(c.created_at).toLocaleString()}`;
+
+        const body = document.createElement('div');
+        body.textContent = c.content;
+
+        const actions = document.createElement('div');
+        actions.className = 'hstack';
+
+        const btn = document.createElement('button');
+        btn.className = 'btn secondary';
+        btn.textContent = '回复';
+
+        const replyBox = document.createElement('div');
+        replyBox.className = 'hstack hidden';
+
+        const replyInput = document.createElement('input');
+        replyInput.className = 'input';
+        replyInput.placeholder = '输入回复内容';
+
+        const replySend = document.createElement('button');
+        replySend.className = 'btn';
+        replySend.textContent = '发送';
+
+        replySend.addEventListener('click', async () => {
+          const val = replyInput.value.trim();
+
+          if (!val) return;
+
+          const rr = await apiFetch(
+            `/api/comment/${c.id}/reply`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ content: val })
+            }
+          );
+
+          const jj = await rr.json();
+
+          if (jj.ok) {
+            replyInput.value = '';
+            await openCommentsOverlay(state.currentCommentFile.id, c.id);
+          } else {
+            alert(jj.error || '回复失败');
+          }
+        });
+
+        btn.addEventListener('click', () => {
+          replyBox.classList.toggle('hidden');
+        });
+
+        replyBox.appendChild(replyInput);
+        replyBox.appendChild(replySend);
+
+        wrap.appendChild(meta);
+        wrap.appendChild(body);
+        wrap.appendChild(actions);
+        actions.appendChild(btn);
+        wrap.appendChild(replyBox);
+
+        if (c.replies && c.replies.length) {
+          c.replies.forEach(r => {
+            const rr = document.createElement('div');
+            rr.className = 'reply';
+
+            rr.innerHTML = `
+              <div class="meta">
+                ↳ ${r.user} · ${new Date(r.created_at).toLocaleString()}
+              </div>
+              <div>${r.content}</div>
+            `;
+
+            wrap.appendChild(rr);
+          });
+        }
+
+        box.appendChild(wrap);
+      });
+
+      if (state.highlightCommentId) {
+        const el = document.getElementById(`comment-${state.highlightCommentId}`);
+
+        if (el) {
+          el.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+          });
+        }
+      }
+    }
+
+    document
+      .getElementById('btn-send-cmt')
+      .addEventListener('click', async () => {
+        if (!state.currentCommentFile) return;
+
+        const val = $('#cmt-new-content').value.trim();
+
+        if (!val) return;
+
+        const r = await apiFetch(
+          `/api/file/${state.currentCommentFile.id}/comments`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ content: val })
+          }
+        );
+
+        const j = await r.json();
+
+        if (j.ok) {
+          $('#cmt-new-content').value = '';
+          await openCommentsOverlay(state.currentCommentFile.id);
+        } else {
+          alert(j.error || '发送失败');
+        }
+      });
+
+    document
+      .getElementById('btn-close-comments')
+      .addEventListener('click', () => {
+        closeOverlay('#comments-overlay');
+      });
+
+    function renderSingleInputs() {
+      const box = $('#single-form');
+      box.innerHTML = '';
+
+      const group = document.createElement('div');
+      group.className = 'grid2';
+
+      state.paramNames.forEach((name, idx) => {
+        const w = document.createElement('div');
+
+        w.innerHTML = `
+          <label>${idx + 1}. ${name}</label>
+          <input
+            class="input single-param"
+            data-name="${name}"
+            placeholder="${name}"
+          >
+        `;
+
+        group.appendChild(w);
+      });
+
+      box.appendChild(group);
+    }
+
+    renderSingleInputs();
+
+    document
+      .getElementById('btn-generate-single')
+      .addEventListener('click', async () => {
+        if (!state.me) {
+          enforceAuthLock();
+          return;
+        }
+
+        const inputs = $all('.single-param');
+        const payload = {};
+
+        inputs.forEach(inp => {
+          const n = inp.getAttribute('data-name');
+          const v = inp.value.trim();
+
+          if (v !== '') {
+            payload[n] = v;
+          }
+        });
+
+        const r = await apiFetch(
+          '/api/generate-single-row',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }
+        );
+
+        const j = await r.json();
+
+        if (j.ok) {
+          toast(
+            $('#single-generate-msg'),
+            `已生成修复集：ID ${j.file.id}`
+          );
+
+          await loadMyFiles();
+          switchTab('run');
+
+        } else {
+          toast(
+            $('#single-generate-msg'),
+            j.error || '生成失败'
+          );
+        }
+      });
+
+    function renderRunSelectors() {
+      const selTM = $('#select-train-my');
+      const selTP = $('#select-train-public');
+      const selRM = $('#select-repair-my');
+      const selRP = $('#select-repair-public');
+
+      function fill(sel, items, title) {
+        sel.innerHTML = '';
+
+        const op0 = document.createElement('option');
+        op0.value = '';
+        op0.textContent = `-- 选择${title} --`;
+        sel.appendChild(op0);
+
+        items.forEach(f => {
+          const op = document.createElement('option');
+
+          op.value = f.id;
+          op.textContent =
+            `[${f.id}] ${f.original_filename} · ${formatBytes(f.size)}`;
+
+          sel.appendChild(op);
+        });
+      }
+
+      fill(selTM, state.myTrain, '我的训练集');
+      fill(selTP, state.publicTrain, '公共训练集');
+      fill(selRM, state.myRepair, '我的修复集');
+      fill(selRP, state.publicRepair, '公共修复集');
+    }
+
+    function pickSelectedTrainRepair() {
+      const t =
+        $('#select-train-my').value
+        || $('#select-train-public').value
+        || '';
+
+      const r =
+        $('#select-repair-my').value
+        || $('#select-repair-public').value
+        || '';
+
+      return { train: t, repair: r };
+    }
+
+    document
+      .getElementById('btn-start-job')
+      .addEventListener('click', async () => {
+        if (!state.me) {
+          enforceAuthLock();
+          return;
+        }
+
+        const { train, repair } = pickSelectedTrainRepair();
+
+        if (!train || !repair) {
+          toast($('#job-msg'), '请先选择训练集与修复集');
+          return;
+        }
+
+        const r = await apiFetch(
+          '/api/run-job',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              train_file_id: parseInt(train, 10),
+              repair_file_id: parseInt(repair, 10)
+            })
+          }
+        );
+
+        const j = await r.json();
+
+        if (j.ok) {
+          state.job = j.job;
+
+          setText($('#job-id'), j.job.id);
+          setText($('#job-status'), j.job.status);
+          setText($('#job-message'), j.job.message);
+          setJobProgress(j.job.progress || 0);
+
+          toast($('#job-msg'), '作业已启动');
+          pollJob();
+
+        } else {
+          toast($('#job-msg'), j.error || '启动失败');
+        }
+      });
+
+    function setJobProgress(p) {
+      const pct = Math.max(0, Math.min(100, p * 100)).toFixed(1);
+      $('#job-progress').style.width = `${pct}%`;
+    }
+
+    document
+      .getElementById('btn-refresh-job')
+      .addEventListener('click', () => {
+        pollJob();
+      });
+
+    async function pollJob() {
+      if (!state.job) return;
+
+      const r = await apiFetch(`/api/job/${state.job.id}`);
+      const j = await r.json();
+
+      if (j.ok) {
+        state.job = j.job;
+
+        setText($('#job-status'), j.job.status);
+        setText($('#job-message'), j.job.message);
+        setJobProgress(j.job.progress || 0);
+
+        if (j.job.status === 'done' && j.job.result_file_id) {
+          const link = $('#job-result-link');
+
+          link.href = `/api/file/${j.job.result_file_id}/download`;
+          show(link);
+
+          await loadResults();
+        }
+
+        if (['queued', 'running'].includes(j.job.status)) {
+          setTimeout(pollJob, 1500);
+        }
+      }
+    }
+
+    async function loadResults() {
+      if (!state.me) return;
+
+      const r = await apiFetch('/api/files?scope=me&kind=result');
+      const j = await r.json();
+
+      state.results = j.ok ? j.files : [];
+      renderResults();
+    }
+
+    function renderResults() {
+      const tb = $('#table-results tbody');
+      tb.innerHTML = '';
+
+      for (const f of state.results) {
+        const tr = document.createElement('tr');
+
+        tr.innerHTML = `
+          <td>${f.id}</td>
+          <td>${f.original_filename}</td>
+          <td>${formatBytes(f.size)}</td>
+          <td>${f.note || ''}</td>
+          <td>${new Date(f.created_at).toLocaleString()}</td>
+          <td>
+            <a
+              class="btn secondary"
+              href="/api/file/${f.id}/download"
+            >下载</a>
+          </td>
+        `;
+
+        tb.appendChild(tr);
+      }
+    }
+
+    async function loadNotifications() {
+      if (!state.me) return;
+
+      const r = await apiFetch('/api/notifications');
+      const j = await r.json();
+
+      state.notifications = j.ok ? j.notifications : [];
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      const box = $('#notif-list');
+      box.innerHTML = '';
+
+      const unread = state.notifications.filter(n => !n.is_read).length;
+      setText($('#notif-summary'), `未读：${unread}`);
+
+      if (!state.notifications.length) {
+        box.textContent = '暂无通知';
+        return;
+      }
+
+      state.notifications.forEach(n => {
+        const row = document.createElement('div');
+        row.className = 'comment';
+
+        const type =
+          n.type === 'comment_on_file'
+            ? '有人评论了你的文件'
+            : '有人回复了你的留言';
+
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent =
+          `${type} · ${new Date(n.created_at).toLocaleString()} · ${n.is_read ? '已读' : '未读'}`;
+
+        const body = document.createElement('div');
+        body.textContent = n.content || '';
+
+        const act = document.createElement('div');
+        act.className = 'hstack';
+
+        const btnView = document.createElement('button');
+        btnView.className = 'btn secondary';
+        btnView.textContent = '查看';
+
+        btnView.addEventListener('click', () => {
+          openCommentsOverlay(n.file_id, n.comment_id);
+          switchTab('public');
+        });
+
+        row.appendChild(meta);
+        row.appendChild(body);
+        row.appendChild(act);
+        act.appendChild(btnView);
+
+        box.appendChild(row);
+      });
+    }
+
+    document
+      .getElementById('btn-refresh-notif')
+      .addEventListener('click', loadNotifications);
+
+    document
+      .getElementById('btn-mark-all-read')
+      .addEventListener('click', async () => {
+        await apiFetch(
+          '/api/notifications/mark-read',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ all: true })
+          }
+        );
+
+        await loadNotifications();
+      });
+
+    async function loadAll() {
+      await loadMyFiles();
+      await loadPublicFiles();
+      await loadResults();
+      await loadNotifications();
+    }
+
+    async function init() {
+      await apiMe();
+      await loadAll();
+      renderSingleInputs();
+    }
+
+    init();
+  </script>
+</body>
+</html>
